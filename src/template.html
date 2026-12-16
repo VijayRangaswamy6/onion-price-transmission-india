@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Onion price transmission | Vijay Rangaswamy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#19212f;color:#f4f5fc;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;--muted:#b9c7d9;--line:#bed0ef29;--r:#39e4ff;--w:#ffac45;--spread:#cebaff;--panel:#263146;--result:#ffc6e4;--ice:#91d8ff;color-scheme:dark}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0}button:hover,select:hover{color:white;background:#ffffff0e}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.mast,.brand,.controls,.seg,.head,.legend,.inspect,.foot,.topline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+main{display:grid;grid-template-columns:minmax(0,1fr)}article{container-type:inline-size;min-width:0;background:radial-gradient(ellipse at 7% 0%,#44668b4f,transparent 58%),radial-gradient(ellipse at 96% 85%,#63579828,transparent 56%),linear-gradient(140deg,#293448,#1d2535 85%)}article[hidden]{display:none}main article{min-height:100vh}
+
+.wrap{max-width:1320px;margin:auto;padding:0 clamp(16px,4cqw,54px) 24px}
+.mast,.head,.foot,.topline{justify-content:space-between}.mast{padding:16px 0;border-bottom:1px solid var(--line)}.brand{font-weight:600;font-size:14px}.vr{border:1px solid #91d8ff80;color:var(--ice);font:italic 18px Georgia;border-radius:50%;padding:9px;letter-spacing:-1px}
+small,.badge,.kicker,.cap{font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:1.15px;text-transform:uppercase;color:var(--muted)}.badge{color:var(--ice);padding:8px 0}.kicker{color:var(--ice)}
+.topline{padding:24px 0;gap:16px}h1,h2,p{margin:0}h1{font:400 clamp(32px,4.1cqw,56px)/1.1 Georgia,serif;letter-spacing:-.045em;margin-top:6px}h2{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.025em}
+.controls{gap:8px}select,.seg{background:#16213180;border:1px solid #a5bbdb44;border-radius:10px;font-size:14px;padding:9px 11px;max-width:100%}option{background:#202a3b}.seg{gap:1px;padding:3px}.seg button{padding:6px 12px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,27%);grid-template-areas:"metrics metrics" "chart model";border:1px solid var(--line);border-radius:19px;background:#d0dfff05;overflow:hidden;box-shadow:0 16px 48px #0d172425}
+.metrics{grid-area:metrics;display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0;border-bottom:1px solid var(--line)}.metric{padding:0 clamp(14px,2.2cqw,32px);min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric b{display:block;font-size:clamp(23px,2.4cqw,34px);font-weight:500;letter-spacing:-.045em}.metric:nth-child(1) b{color:var(--r)}.metric:nth-child(2) b{color:var(--w)}.metric:nth-child(3) b{color:var(--spread)}.metric svg{display:none}
+.plot,.insight{padding:clamp(16px,2.2cqw,32px);min-width:0}.plot{grid-area:chart}.insight{grid-area:model;border-left:1px solid var(--line);background:linear-gradient(160deg,#91d8ff0c,#8b84fb08)}.insight select{width:100%;margin:14px 0 0}.legend,.inspect,.foot,.meta,.moves-label{color:var(--muted);font-size:13px}.legend{margin:10px 0;gap:15px}.legend i{display:inline-block;width:20px;border-top:3px solid;vertical-align:middle;margin-right:7px}.legend .second{border-top-style:dashed}.graph{display:block;width:100%;touch-action:pan-y;cursor:crosshair}.graph text{font:12px "Segoe UI",sans-serif;fill:var(--muted)}.graph polyline{stroke-width:2.8;stroke-linecap:round;filter:drop-shadow(0 1px 1px #101725)}.graph polyline:nth-of-type(2){stroke-dasharray:8 6}
+input{display:block;width:100%;margin:9px 0 16px;accent-color:var(--ice);cursor:pointer}
+.inspect{gap:5px 10px;border-top:1px solid var(--line);padding-top:14px}.inspect b{font-size:16px;color:var(--ice)}.moves-label{margin-left:auto}
+.moves{display:grid;width:100%;grid-template-columns:repeat(3,1fr);margin-top:5px;gap:6px}.moves span{display:flex;gap:3px 8px;align-items:baseline;flex-wrap:wrap}.moves strong{color:white;font-size:16px}.moves em{font:600 13px "Segoe UI",sans-serif}.up{color:#65efae}.down{color:#ff8896}
+.est{color:var(--result);font:400 clamp(42px,4.3cqw,60px)/1.1 Georgia,serif;white-space:nowrap;letter-spacing:-.035em;margin:22px 0 10px}.finding p{margin:0 0 17px}.meta{border-top:1px solid var(--line);padding-top:15px}.meta p{margin:12px 0 0}.foot{padding-top:17px;font-size:13px}
+
+.explorer .board{grid-template-areas:"metrics chart" "model model";grid-template-columns:215px minmax(0,1fr);background:#1420313d}.explorer .metrics{grid-template-columns:1fr;align-content:space-around;border-bottom:none;border-right:1px solid var(--line);padding:0 20px}.explorer .metric{padding:12px 0}.explorer .metric+.metric{border-left:none;border-top:1px solid var(--line)}.explorer .metric svg{display:block;width:100%;height:22px}.explorer h1{font:600 clamp(30px,3.4cqw,46px)/1.15 "Segoe UI",sans-serif;letter-spacing:-.045em}.explorer .insight{border:0;border-top:1px solid var(--line);display:grid;grid-template-columns:180px 1fr;align-items:center;gap:22px}.explorer .finding{display:grid;grid-template-columns:auto minmax(135px,1fr) minmax(142px,1fr) 1.3fr;align-items:center;gap:18px}.explorer .est,.explorer .finding p{margin:0}.explorer .meta{padding:0;border:0}.explorer .meta p{margin-top:6px}
+@container(max-width:1120px){.explorer .finding{grid-template-columns:auto 1fr}.explorer .meta p{display:block}.moves span{display:grid}.topline{padding:18px 0}}
+@container(max-width:820px){
+.explorer .board{grid-template-columns:minmax(0,1fr);grid-template-areas:"metrics" "chart" "model"}
+.explorer .board{grid-template-areas:"chart" "metrics" "model"}
+.explorer .insight{display:block;border:0;border-top:1px solid var(--line)}
+.explorer .metrics{grid-template-columns:repeat(4,1fr);border-right:0;border-top:1px solid var(--line);padding:14px 0}.explorer .metric{padding:0 12px}.explorer .metric+.metric{border-top:0;border-left:1px solid var(--line)}
+.choice{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.choice select{width:auto;margin:0}.explorer .finding,.finding{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;padding-top:12px}.est,.finding p,.meta p{margin:0}.meta,.explorer .meta{border:0;padding:0}}
+@container(max-width:590px){.metrics,.explorer .metrics{grid-template-columns:1fr 1fr;row-gap:12px;padding:13px 0}.metrics .metric:nth-child(3){border-left:0}.metric small{font-size:12px}.explorer .metric svg{height:15px}.explorer .metrics .metric:nth-child(3){border-left:0}.moves-label{margin-left:0;width:100%}.explorer .finding,.finding{display:block}.finding p,.meta p,.explorer .finding p{margin:8px 0}.brand{font-size:14px;gap:7px}.vr{font-size:15px;padding:7px}.badge{font-size:12px;letter-spacing:.8px}.legend{gap:8px}.controls{width:100%}.controls select{flex:1}.foot{gap:3px}.choice select{max-width:100%}.moves strong{font-size:14px}.moves em{font-size:13px}.moves span{gap:2px}.mast{gap:4px}.meta{font-size:13px}}
+
+
+.badge{border:1px solid var(--line);border-radius:8px;padding:8px 12px;letter-spacing:1px}
+.metric svg{opacity:.9}.graph{user-select:none}
+@media print{body{print-color-adjust:exact}article{break-inside:avoid}.badge{display:none}}
+.seg button{border-radius:7px;color:var(--muted);font-weight:600;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ice);color:#13273a}
+.explorer .finding>*{min-width:0}
+.explorer .finding>p{line-height:1.55}
+.explorer .meta{line-height:1.55}
+.explorer .metric small{letter-spacing:.85px}
+@container(max-width:820px){.controls select,.choice select{font-size:16px;min-width:0}.controls{max-width:100%}}
+@container(max-width:390px){.moves strong{font-size:14px}.moves span{min-width:0}.explorer .metric small{letter-spacing:0}.controls select{padding-inline:5px}.controls .market{flex:1.45}}
+</style><main></main><script>
+const data=__PRICES__,models=__MODELS__,main=document.querySelector('main');
+let market='West Bengal',year='',mode='prices',spec='Baseline',index=47,rows=[];
+const opt=a=>a.map(x=>'<option>'+x+'</option>').join(''),money=x=>'₹'+x.toFixed(2),month=r=>new Date(r.date+'-01T00:00:00Z').toLocaleString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+const a=document.createElement('article');
+a.className='explorer';main.append(a);
+ a.innerHTML=`<div class="wrap">
+ <div class="mast"><div class="brand"><span class="vr">VR</span>Vijay Rangaswamy</div><button class="badge" title="Restore West Bengal and all years">Reset view</button></div>
+ <div class="topline"><div><div class="kicker">India &nbsp; · &nbsp; Market research &nbsp; / &nbsp; 2016–2022</div><h1>Onion price transmission</h1></div>
+ <div class="controls"><select class="market" aria-label="Market">${opt(Object.keys(data).reverse())}</select><select class="year" aria-label="Chart year"><option value="">All years</option>${opt([2016,2017,2018,2019,2020,2021,2022])}</select></div></div>
+ <div class="board"><div class="metrics"></div>
+ <div class="plot"><div class="head"><h2>Monthly averages</h2><div class="seg"><button>Prices</button><button>Spread</button></div></div><div class="legend"></div>
+ <svg class="graph" role="img"></svg><input type="range" min="0" aria-label="Inspect month"><div class="inspect" aria-live="polite"></div></div>
+ <div class="insight"><div class="choice"><h2>Price response</h2><select class="spec" aria-label="Model"></select></div><div class="finding"></div></div></div>
+ <div class="foot"><span>Department of Consumer Affairs · <a style="color:inherit" href="https://indiadataportal.com/p/price-monitoring">India Data Portal</a> · <a style="color:inherit" href="https://opendatacommons.org/licenses/by/1-0/">ODC-By</a></span><span>Monthly means in ₹/kg · Spread = retail − wholesale</span></div></div>`;
+ let q=s=>a.querySelector(s);
+ q('.badge').onclick=()=>{market='West Bengal';year='';spec='Baseline';mode='prices';refresh()};
+ q('.market').onchange=e=>{market=e.target.value;spec=market==='Delhi'?'Delhi':'Baseline';refresh()};
+ q('.year').onchange=e=>{year=e.target.value;refresh()};
+ q('.spec').onchange=e=>{spec=e.target.value;findings()};
+ a.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.textContent.toLowerCase();draw()});
+ q('input').oninput=e=>{index=+e.target.value;draw()};
+function findings(){
+ const m=models[spec],f=x=>x.toFixed(3);
+ {
+ let s=a.querySelector('.spec');s.innerHTML=opt(Object.keys(models).filter(k=>(k==='Delhi')===(market==='Delhi')));s.value=spec;
+ a.querySelector('.finding').innerHTML=`<div class="est">${f(m.current)}%</div><p>Estimated retail increase for a 1% rise in wholesale prices in the same month.</p><p><small>95% HAC interval</small><br>${f(m.low)}% to ${f(m.high)}%</p><div class="meta">${market} · ${m.n} months · ${spec==='Before 2019'?'2016–2018':'2016–2022'}<br>The year filter applies to prices only. Estimates show association, not causation.<p>${m.bg3_p<.05?'The residuals show serial correlation.':'The three-lag test does not detect serial correlation at 5%.'} Intervals adjust for dependence.</p></div>`;
+ }}
+function refresh(){
+ rows=data[market].filter(r=>r.date.startsWith(year));index=rows.findIndex(r=>r.retail===Math.max(...rows.map(d=>d.retail)));
+ {
+ a.querySelector('.market').value=market;a.querySelector('.year').value=year;
+ a.querySelector('.metrics').innerHTML=['retail','wholesale','spread','days'].map((k,i)=>{
+ let vals=rows.map(d=>d[k]),sum=vals.reduce((x,y)=>x+y,0),lo=Math.min(...vals),range=Math.max(...vals)-lo||1;
+ let points=vals.map((v,j)=>[j*180/(vals.length-1),23-21*(v-lo)/range].join(',')).join(' ');
+ return `<div class="metric"><small>${i===3?'Matched days':'Mean '+k}</small><b>${i===3?sum.toLocaleString('en-IN'):money(sum/vals.length)}</b><svg aria-hidden="true" viewBox="0 0 180 26" preserveAspectRatio="none"><polyline stroke="var(--${['r','w','spread','muted'][i]})" points="${points}" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"/></svg></div>`
+ }).join('');
+ }findings();draw()
+}
+function movements(r){
+ const series=data[market],prev=series[series.indexOf(r)-1];
+ const label=prev?'Change vs '+month(prev)+' · ₹/kg':'First observation · no prior month';
+ const cards=['retail','wholesale','spread'].map(k=>{
+   const diff=prev?Math.round((r[k]-prev[k])*100):0;
+   const css=diff>0?'up':diff<0?'down':'';
+   const delta=!prev?'—':diff===0?'No change':(diff>0?'↑ +':'↓ −')+money(Math.abs(diff)/100);
+   return '<span>'+k[0].toUpperCase()+k.slice(1)+'<strong>'+money(r[k])+'</strong><em class="'+css+'">'+delta+'</em></span>';
+ });
+ return '<b>'+month(r)+'</b><span>'+r.days+' days</span><span class="moves-label">'+label+'</span><div class="moves">'+cards.join('')+'</div>';
+}
+function draw(){
+ {
+ 
+ const svg=a.querySelector('.graph'),w=svg.clientWidth||640,h=w<450?195:300,l=36,b=h-24;
+ const series=mode==='prices'?['retail','wholesale']:['spread'],values=rows.flatMap(r=>series.map(k=>r[k])),lo=Math.min(0,Math.floor(Math.min(...values))),step=Math.ceil((Math.max(...values)-lo)/5);
+ const x=i=>l+i*(w-l-13)/(rows.length-1),y=v=>b-(v-lo)*(b-13)/(5*step);
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('aria-label',market+' monthly '+mode+' in rupees per kilogram');
+ a.querySelectorAll('.seg button').forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent.toLowerCase()===mode));
+ let s='',legend='';
+ for(let i=0;i<6;i++){let v=lo+step*i;s+='<path stroke="var(--line)" d="M'+l+' '+y(v)+'H'+(w-10)+'"/><text x="0" y="'+(y(v)+4)+'">₹'+v+'</text>'}
+ rows.forEach((r,i)=>{if(i%(year?3:w<440?24:12)===0)s+='<text text-anchor="middle" x="'+x(i)+'" y="'+(h-3)+'">'+(year?month(r).slice(0,3):r.date.slice(0,4))+'</text>'});
+ s+='<path stroke="var(--muted)" stroke-dasharray="2 4" d="M'+x(index)+' 6V'+b+'"/>';
+ series.forEach((k,i)=>{
+ const color='var(--'+(k==='spread'?'spread':k[0])+')',pts=rows.map((r,j)=>x(j)+','+y(r[k])).join(' ');
+ if(!i)s+='<polygon fill="'+color+'" opacity=".07" points="'+l+','+b+' '+pts+' '+x(rows.length-1)+','+b+'"/>';
+ s+='<polyline points="'+pts+'" stroke="'+color+'" fill="none" stroke-width="2.4" stroke-linejoin="round" '+'/><circle cx="'+x(index)+'" cy="'+y(rows[index][k])+'" r="5" fill="'+color+'" stroke="var(--panel)" stroke-width="2"/>';
+ legend+='<span><i class="'+(i?'second':'first')+'" style="color:'+color+'"></i>'+k[0].toUpperCase()+k.slice(1)+'</span>';
+ });
+ svg.innerHTML=s;a.querySelector('.legend').innerHTML=legend+'<span>₹ / kg</span>';
+ svg.onpointerdown=e=>{index=Math.max(0,Math.min(rows.length-1,Math.round((e.clientX-svg.getBoundingClientRect().left-l)/(x(1)-l))));draw()};
+ let slider=a.querySelector('input'),r=rows[index];slider.max=rows.length-1;slider.value=index;slider.setAttribute('aria-valuetext',month(r));
+ a.querySelector('.inspect').innerHTML=movements(r);
+ }}
+window.onresize=draw;refresh()
+</script></html>
